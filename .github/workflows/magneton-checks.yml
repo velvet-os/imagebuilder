@@ -1,0 +1,33 @@
+name: Magneton static checks
+
+on:
+  push:
+    branches: [magneton, magneton-testing]
+  pull_request:
+    branches: [magneton, magneton-testing]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse build and Corsola shell scripts without executing them
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' script; do
+            printf 'Checking %s\n' "$script"
+            bash -n "$script"
+          done < <(find scripts systems/chromebook_corsola -type f -name '*.sh' -print0)
+      - name: Verify fork documentation and target files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in AGENTS.md ROADMAP.md HARDWARE.md docs/MAGNETON-INSTALL.md systems/chromebook_corsola/arch.txt systems/chromebook_corsola/gpt-partitions.txt systems/chromebook_corsola/partition-mapping.txt; do
+            test -s "$file"
+          done
