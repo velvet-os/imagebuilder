@@ -6,6 +6,8 @@ This fork targets native Debian 13 ARM64 on the Lenovo IdeaPad Slim 3 Chromebook
 
 - [Development rules](AGENTS.md)
 - [Roadmap](ROADMAP.md)
+- [Testing](TESTING.md) and [Handoff](HANDOFF.md)
+- Local checks: `make test`; passive diagnostic: `make hardware-report`
 - [Hardware validation](HARDWARE.md)
 - [Installation planning guide](docs/MAGNETON-INSTALL.md)
 

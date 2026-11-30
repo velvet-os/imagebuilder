@@ -22,6 +22,8 @@ Upstream lists the Lenovo MT8186 model as working and notes that most hardware w
 | Kernel update / rollback | Pending | Boot new and known-good kernel |
 
 ## Read-only baseline commands (native Debian)
+
+Run `make hardware-report` from the development checkout for a passive, minimal inventory. Review before sharing; it does not perform graphics or boot tests.
 Run as a normal user except where permissions require sudo. Some tools are optional; record missing tools rather than interpreting them as hardware failures.
 
 ```bash

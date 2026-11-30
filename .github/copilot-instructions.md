@@ -1,0 +1,1 @@
+Read and follow [AGENTS.md](../AGENTS.md), the central repository instructions, before making changes. Consult TESTING.md and HANDOFF.md for relevant verification and current findings. Never automate destructive physical-device operations.

@@ -10,6 +10,7 @@ Read only the documentation relevant to the task, plus these rules:
 
 - [Upstream README](readme.md) and [Corsola README](systems/chromebook_corsola/readme.md): existing support and known limitations.
 - [Roadmap](ROADMAP.md): priorities and acceptance criteria.
+- [Testing](TESTING.md) and [Handoff](HANDOFF.md): required checks and durable findings.
 - [Hardware matrix](HARDWARE.md): diagnostics and physical test evidence.
 - [Installation planning](docs/MAGNETON-INSTALL.md): recovery, boot and internal storage prerequisites.
 - `scripts/`: shared imagebuilder stages; `systems/chromebook_corsola/`: board-family configuration. Inspect the argument validation, callers and actual source before proposing commands.
@@ -36,16 +37,7 @@ Choose checks according to the actual risk; higher tiers include applicable lowe
 | 2 | Build pipeline, packages, image layout, kernel packaging or installer logic | Build/test in an isolated disposable Debian VM; inspect image layout and kernel/root metadata; verify checksums and manifest. Exercise installer logic on throwaway virtual disks only. Compare against a known-good baseline. |
 | 3 | Boot, GPU, video, audio, suspend, power, firmware, installation or kernel updates | Appropriate Tier 2 checks plus real Magneton hardware evidence, including rollback/recovery where applicable. Hardware operations require the permissions below. |
 
-The initial CI performs static checks only. The local equivalent of its shell syntax step, from the repository root, is:
-
-```bash
-set -e
-while IFS= read -r -d '' script; do
-    bash -n "$script"
-done < <(find scripts systems/chromebook_corsola -type f -name '*.sh' -print0)
-```
-
-See `.github/workflows/magneton-checks.yml` for the actual CI gate. There is no established automated full-image build or hardware-test gate yet; do not invent commands or claim missing coverage exists.
+Run `make test` from the repository root for the safe local gate (also used by CI); `make check` performs static checks only. `make hardware-report` is a passive inventory, not hardware validation. See TESTING.md. There is no established automated full-image build or hardware-test gate yet; do not invent commands or claim missing coverage exists.
 
 - A bug fix needs a regression test that fails before the fix where feasible; new logic needs a test. If a hardware-dependent failure cannot be reproduced, document that limitation and the exact physical test needed.
 - Never weaken assertions, disable a test, suppress a real failure, fabricate logs or count a skipped test as a pass. Distinguish passed, failed, skipped, blocked and not run.
