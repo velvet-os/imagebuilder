@@ -1,5 +1,16 @@
 # Velvet OS
 
+## Magneton downstream development
+
+This fork targets native Debian 13 ARM64 on the Lenovo IdeaPad Slim 3 Chromebook (MT8186/Magneton). It retains upstream Velvet OS support and attribution. No custom image or physical test result is available yet.
+
+- [Development rules](AGENTS.md)
+- [Roadmap](ROADMAP.md)
+- [Hardware validation](HARDWARE.md)
+- [Installation planning guide](docs/MAGNETON-INSTALL.md)
+
+Use `magneton` for reviewed downstream changes and `magneton-testing` for experiments. The `main` branch tracks upstream. See the [original project](https://github.com/velvet-os/imagebuilder) for supported images and documentation.
+
 ## Remember. Login: linux / Password: changeme !!!
 
 **Attention.** full documentation at https://github.com/velvet-os/velvet-os.github.io or https://velvet-os.github.io/
