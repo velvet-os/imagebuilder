@@ -1,6 +1,6 @@
 # this file is supposed to be sourced by the get-files shell script
 
-chromebook_snow_release_version="6.12.92-stb-cbe%2B"
+chromebook_snow_release_version="6.12.120-stb-cbe%2B"
 chromebook_snow_uboot_version="v2017.09-cbe"
 chromebook_snow_alternative_uboot_version="v2018.11-cbe"
 

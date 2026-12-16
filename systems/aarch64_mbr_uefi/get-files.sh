@@ -1,6 +1,6 @@
 # this file is supposed to be sourced by the get-files shell script
 
-aarch64_mbr_uefi_release_version="6.18.34-stb-av8%2B"
+aarch64_mbr_uefi_release_version="6.18.66-stb-av8%2B"
 aarch64_mbr_uefi_gxl_uboot_version="260420-01"
 aarch64_mbr_uefi_gxm_uboot_version="260420-01"
 aarch64_mbr_uefi_g12a_uboot_version="260609-01"
