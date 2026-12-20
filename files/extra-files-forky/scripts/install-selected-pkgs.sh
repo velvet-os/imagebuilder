@@ -1,4 +1,4 @@
 #!/bin/bash
 
 apt-get update
-apt-get -y install plank gnome-system-monitor vlc abiword
+apt-get -y install gnome-system-monitor vlc
