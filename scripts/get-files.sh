@@ -3,6 +3,19 @@
 cd `dirname $0`/..
 export WORKDIR=`pwd`
 
+# first check that no files have non root permissions as that can result
+# in files with wrong permission ending up in the final images created in
+# some cases
+PERMISSION_CHECK=$(find . ! -user root | wc -l)
+if [ ${PERMISSION_CHECK} != "0" ]; then
+  echo ""
+  echo "to avoid files ending up with wrong permissions in the final image"
+  echo "please make sure that all files in the imagebuilder repo are owned"
+  echo "by root - giving up as this is currently not the case"
+  echo ""
+  exit 1
+fi
+
 . scripts/args-and-arch-check-functions.sh
 
 export DOWNLOAD_DIR=/compile/local/imagebuilder-download
