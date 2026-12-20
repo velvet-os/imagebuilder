@@ -194,6 +194,24 @@ fi
 echo "" >> etc/rc.local
 echo "exit 0" >> etc/rc.local
 
+# systemd 2.60 and later removed the sysv/rc.local compatibility support
+# (systemd-rc-local-generator and rc-local.service), which is what debian
+# forky uses, so /etc/rc.local would not be executed at boot anymore - the
+# rc-local.service unit from files/extra-files-forky restores this by
+# running /etc/rc.local, and it has to be enabled like the generator did it
+if [ "$3" = "forky" ]; then
+  if [ -f etc/rc.local ]; then
+    chmod a+x etc/rc.local
+    if [ -f etc/systemd/system/rc-local.service ]; then
+      mkdir -p etc/systemd/system/multi-user.target.wants
+      ( cd etc/systemd/system/multi-user.target.wants ; ln -sf ../rc-local.service . )
+      echo "enabled rc-local.service to still run /etc/rc.local at boot (systemd >= 2.60)"
+    else
+      echo "WARNING: files/extra-files-forky/etc/systemd/system/rc-local.service is missing - /etc/rc.local will not be run at boot"
+    fi
+  fi
+fi
+
 # adjust some config files if they exist
 if [ -f etc/modules-load.d/cups-filters.conf ]; then
   sed -i 's,^lp,#lp,g' etc/modules-load.d/cups-filters.conf

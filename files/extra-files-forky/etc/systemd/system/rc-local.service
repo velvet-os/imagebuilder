@@ -1,0 +1,22 @@
+# systemd 2.60 and later (used in debian forky) removed the sysv/rc.local
+# compatibility support (systemd-rc-local-generator and the rc-local.service
+# shipped by systemd), so /etc/rc.local would not be run at boot anymore.
+# this unit restores the old behaviour by running /etc/rc.local during boot -
+# it is enabled via a symlink in multi-user.target.wants by
+# scripts/create-fs.sh, just like the systemd-rc-local-generator did it before.
+# based on the removed systemd units/rc-local.service.in:
+# https://github.com/systemd/systemd/blob/v257/units/rc-local.service.in
+[Unit]
+Description=/etc/rc.local Compatibility
+ConditionFileIsExecutable=/etc/rc.local
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/etc/rc.local
+TimeoutSec=infinity
+RemainAfterExit=yes
+GuessMainPID=no
+
+[Install]
+WantedBy=multi-user.target
