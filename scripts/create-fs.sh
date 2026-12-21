@@ -119,6 +119,23 @@ elif [ "$3" = "bookworm" ] || [ "$3" = "trixie" ] || [ "$3" = "forky" ]; then
   fi
 fi
 
+# newer debian kernel packages (forky and later, with the linux-base-* and
+# linux-binary-* split) keep the kernel files in /usr/lib/modules/<version>/
+# and hard link vmlinuz-<version> and config-<version> from there into /boot.
+# a hard link can not cross file systems, and /boot is a separate partition
+# in the image: rsync -H in create-image.sh would fail to create those links
+# there, leaving the boot partition without a kernel (update-grub finds none
+# and the image does not boot). so replace such hard links in /boot with
+# plain copies of the same files - this only costs the extra space of the
+# copies and changes nothing for kernels which are plain files in /boot
+for bfile in ${BUILD_ROOT}/boot/*; do
+  if [ -f ${bfile} ] && [ `stat -c %h ${bfile}` -gt 1 ]; then
+    echo "copying ${bfile#${BUILD_ROOT}} as a plain file (it was a hard link) so it can go to the separate boot partition"
+    cp -p ${bfile} ${bfile}.tmp
+    mv -f ${bfile}.tmp ${bfile}
+  fi
+done
+
 if [ -d ${DOWNLOAD_DIR}/boot-extra-${1} ]; then
   mkdir -p boot/extra
   cp -r ${DOWNLOAD_DIR}/boot-extra-${1}/* boot/extra
