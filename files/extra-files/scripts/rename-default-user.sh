@@ -12,7 +12,7 @@ if [ "$#" != "1" ]; then
   exit 1
 fi
 
-if [ ! -d /home/linux ]; then
+if [ ! -d /home/${DEFAULT_USERNAME} ]; then
   echo ""
   echo "looks like this user does not exist (no /home/${DEFAULT_USERNAME}) - so nothing to do"
   echo ""
