@@ -20,4 +20,4 @@ if [ ! -d /home/${DEFAULT_USERNAME} ]; then
 fi
 
 groupmod -n ${1} ${DEFAULT_USERNAME}
-usermod -d /home/${1} -m -g ${1} -l ${1} ${DEFAULT_USERNAME}
+usermod -c ${1} -d /home/${1} -m -g ${1} -l ${1} ${DEFAULT_USERNAME}
