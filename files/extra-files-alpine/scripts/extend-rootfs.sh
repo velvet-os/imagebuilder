@@ -25,6 +25,18 @@ fi
 
 PARTITIONTYPE=$(fdisk -l /dev/${ROOTDEVICEBASE} | grep "Disklabel type" | awk -F: '{print $2}' | sed 's,^ ,,g')
 
+# fdisk rounds the end of a partition down to a full megabyte - a partition which
+# already goes up to the end of the disk would get smaller this way and its
+# filesystem might not mount anymore, so only recreate it if it can grow
+# (all values are in 512 byte sectors)
+DISKSIZE=$(cat /sys/class/block/$ROOTDEVICEBASE/size)
+ROOTSTART=$(cat /sys/class/block/$ROOTDEVICE/start)
+ROOTSIZE=$(cat /sys/class/block/$ROOTDEVICE/size)
+if [ $(($DISKSIZE - $ROOTSTART - $ROOTSIZE)) -lt 4096 ]; then
+  echo "the root partition already has its full size - not changing it"
+  PARTITIONTYPE="full"
+fi
+
 if [ "$PARTITIONTYPE" = "dos" ]; then
   ROOTPARTITIONSTART=$(sfdisk -d /dev/$ROOTDEVICEBASE | grep $ROOTDEVICE | awk '{print $4}' | sed 's/,//g')
   fdisk /dev/$ROOTDEVICEBASE << EOF
