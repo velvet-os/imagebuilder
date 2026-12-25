@@ -6,7 +6,6 @@ echo ""
 
 ROOTDEVICE=$(mount | grep 'on / type' | awk '{print $1}' | sed 's,^/dev/,,g')
 ROOTFSTYPE=$(mount | grep 'on / type' | awk '{print $5}')
-ROOTPARTUUID=$(blkid | grep "/dev/$ROOTDEVICE" | awk '{print $5}' | sed 's,",,g' | awk -F= '{print $2}')
 
 ROOTDEVICEBASE=$(echo $ROOTDEVICE | grep "mmcblk" | sed 's,p.*,,g')
 ROOTDEVICEPARTNUMBER=$(echo $ROOTDEVICE | sed 's,mmcblk.p,,g')
@@ -52,6 +51,8 @@ w
 
 EOF
 elif [ "$PARTITIONTYPE" = "gpt" ]; then
+  # keep the partuuid as some systems use it to find the root partition
+  ROOTPARTUUID=$(sfdisk --part-uuid /dev/$ROOTDEVICEBASE $ROOTDEVICEPARTNUMBER)
   ROOTPARTITIONSTART=$(sfdisk -d /dev/$ROOTDEVICEBASE | grep $ROOTDEVICE | awk '{print $4}' | sed 's/,//g')
   fdisk /dev/$ROOTDEVICEBASE << EOF
 d
