@@ -21,11 +21,11 @@
 - lenovo chromebook n23 - hana
 - asus chromebook c202xa - hana
 - asus chromebook c203x - hana
+- lenovo chromebook s330 - hana
 
 ## untested systems
 
 - lenovo chromebook c330 - hana
-- lenovo chromebook s330 - hana
 - lenovo ideapad flex 3 chromebook (mt8173 version) - hana
 
 ## generic mainline linux on arm chromebook notes
