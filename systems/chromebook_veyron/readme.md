@@ -22,7 +22,7 @@
 - asus chromebook c100 - minnie
   - see also: https://github.com/velvet-os/imagebuilder/issues/16
 - hisense chromebook 11 - jerry
-- edugear chromebook m series - mighty
+- edugear chromebook m series - mighty (but it needs the minnie u-boot, see "u-boot and boot entry" below)
   - see also: https://github.com/velvet-os/imagebuilder/issues/110
 - asus chromebit cs10 - mickey
   - u-boot not working yet: https://github.com/velvet-os/imagebuilder/issues/130#issuecomment-1454334195
@@ -52,6 +52,32 @@ see also https://github.com/velvet-os/imagebuilder/issues/81 for all above
 - sector 5 e1 rugged chromebook - mighty
 - viglen chromebook 11 - mighty
 
+## u-boot and boot entry
+
+by default the image has the jerry u-boot on the first partition and boots the mighty entry of the boot menu - this works for most mighty systems, but others need a different u-boot and/or boot entry:
+
+| system | u-boot | boot entry |
+|---|---|---|
+| mighty | jerry (default) | linux-mighty (default) |
+| edugear chromebook m series (mighty) | minnie | linux-mighty (default) |
+| jaq | jerry (default) | linux-jaq |
+| jerry | jerry (default) | linux-jerry |
+| speedy | speedy | linux-speedy |
+| minnie | minnie | linux-minnie |
+
+all u-boot files are in the "extra" dir of the third partition of the image (/boot/extra in the running system) and the boot entry is set in extlinux/extlinux.conf on the same partition - after writing the image to an sd card (/dev/sdX here, please check the name with lsblk):
+
+```
+sudo mount /dev/sdX3 /mnt
+# the u-boot - for example minnie
+sudo dd if=/mnt/extra/uboot.kpart.cbr-minnie of=/dev/sdX1 conv=fsync
+# the boot entry - for example linux-speedy, not required for mighty
+sudo sed -i -e 's/^DEFAULT/#DEFAULT/' -e 's/^#DEFAULT linux-speedy$/DEFAULT linux-speedy/' /mnt/extlinux/extlinux.conf
+sudo umount /mnt
+```
+
+if there is already a linux installed on the emmc, then u-boot will boot that one first - to boot from the sd card, stop the u-boot countdown by pressing space and enter "run bootcmd_mmc1" (tested with the minnie u-boot on the edugear chromebook m series)
+
 ## generic mainline linux on arm chromebook notes
 
 - https://github.com/hexdump0815/linux-mainline-on-arm-chromebooks/blob/main/readme.md
@@ -75,11 +101,12 @@ see also https://github.com/velvet-os/imagebuilder/issues/81 for all above
 ## special notes
 
 - the veyron chromebooks seem to not boot properly with all sd cards (and as it seems not at all from usb devices) ... if booting does not work it might be worth to try different sd cards ... older and smaller ones seem to have the higher chance to work well
+  - usb was tested with the minnie u-boot on an edugear chromebook m series: the firmware starts u-boot from the usb device, but u-boot does not find any usb storage device then
 - for all images starting with 210731-01 full deep suspend/resume seems to be working, but sometimes maybe not that reliable (it might be considered to switch to s2idle for suspend in /etc/rc.local in case it should be too unreliable)
 - for some strange reason the sound output will be set to headphone by default after the first boot and needs to be switched to speakers manually once
 - sound seems to be gone after resume from suspend, if it is really required it might be considered to switch to s2idle for suspend in
 /etc/rc.local
-- by default the image will boot on veyron mighty, all other systems will require some adjustments of the file extlinux/extlinux.conf in the second partition (see the comments in the file) and writing the corresponding u-boot file from the "extra" subdir of the third partititon (/boot/extra) to the first partition
+- by default the image will boot on most veyron mighty systems, for all others see "u-boot and boot entry" above
 - deep suspend is a bit limited with a mainline kernel
   - see: https://irclog.whitequark.org/linux-rockchip/2018-04-03#21712549 - "for suspend/resume but at least between ChromeOS 3.14 and mainline there is a huge difference in handling of ddr self-refresh (not done in mainline at all, so you only get a light suspend)" - would need uboot or lower level support for more
   - it uses about 1.5-2% of the battery capacity per hour, so should keep the system alive for quite a while (more than a day) in suspend mode
