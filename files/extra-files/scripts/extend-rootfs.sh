@@ -14,6 +14,11 @@ if [ "$ROOTDEVICEBASE" = "" ]; then
   ROOTDEVICEBASE=$(echo $ROOTDEVICE | grep "sd" | head -c 3)
   ROOTDEVICEPARTNUMBER=$(echo $ROOTDEVICE | sed 's,sd.,,g')
 fi
+# and this is for the nvme case
+if [ "$ROOTDEVICEBASE" = "" ]; then
+  ROOTDEVICEBASE=$(echo $ROOTDEVICE | grep "nvme" | head -c 7)
+  ROOTDEVICEPARTNUMBER=$(echo $ROOTDEVICE | sed 's,nvme.n.p,,g')
+fi
 # in case we cannot determine the root device base
 if [ "$ROOTDEVICEBASE" = "" ]; then
   echo ""
