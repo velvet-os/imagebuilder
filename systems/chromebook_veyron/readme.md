@@ -65,14 +65,14 @@ by default the image has the jerry u-boot on the first partition and boots the m
 | speedy | speedy | linux-speedy |
 | minnie | minnie | linux-minnie |
 
-all u-boot files are in the "extra" dir of the third partition of the image (/boot/extra in the running system) and the boot entry is set in extlinux/extlinux.conf on the same partition - after writing the image to an sd card (/dev/sdX here, please check the name with lsblk):
+all u-boot files are in the "extra" dir of the third partition of the image (/boot/extra in the running system) and the boot entry is set in extlinux/extlinux.conf on the same partition - after writing the image to an sd card (/dev/sdX here, please check the name with lsblk - on some systems an sd card appears as /dev/mmcblkX instead, then the partitions are /dev/mmcblkXp1 and /dev/mmcblkXp3):
 
 ```
 sudo mount /dev/sdX3 /mnt
 # the u-boot - for example minnie
 sudo dd if=/mnt/extra/uboot.kpart.cbr-minnie of=/dev/sdX1 conv=fsync
-# the boot entry - for example linux-speedy, not required for mighty
-sudo sed -i -e 's/^DEFAULT/#DEFAULT/' -e 's/^#DEFAULT linux-speedy$/DEFAULT linux-speedy/' /mnt/extlinux/extlinux.conf
+# the boot entry - for example linux-minnie, not required for mighty
+sudo sed -i -e 's/^DEFAULT/#DEFAULT/' -e 's/^#DEFAULT linux-minnie$/DEFAULT linux-minnie/' /mnt/extlinux/extlinux.conf
 sudo umount /mnt
 ```
 
